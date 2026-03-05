@@ -33,4 +33,4 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func set_color(c: Color) -> void:
-	$Visual.color = c
+	$Visual.modulate = c

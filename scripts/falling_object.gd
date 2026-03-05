@@ -7,8 +7,6 @@ signal missed
 enum ObjectType { GOOD, DANGEROUS }
 
 @export var object_type: ObjectType = ObjectType.GOOD
-@export var good_color: Color = Color(0.2, 0.8, 0.2)
-@export var dangerous_color: Color = Color(0.9, 0.2, 0.2)
 
 var was_caught := false
 var _miss_zone_y: float = 0.0
@@ -16,7 +14,7 @@ var _miss_zone_y: float = 0.0
 
 func _ready() -> void:
 	add_to_group("falling_object")
-	$Visual.color = good_color if object_type == ObjectType.GOOD else dangerous_color
+	_update_sprite_region()
 	# Miss zone: below basket area
 	_miss_zone_y = get_viewport_rect().size.y + 50
 
@@ -67,4 +65,19 @@ func _missed() -> void:
 
 func setup_type(is_good: bool) -> void:
 	object_type = ObjectType.GOOD if is_good else ObjectType.DANGEROUS
-	$Visual.color = good_color if object_type == ObjectType.GOOD else dangerous_color
+	_update_sprite_region()
+
+
+func _update_sprite_region() -> void:
+	var sprite := $Visual as Sprite2D
+	if sprite.texture == null:
+		return
+	var tex_width := sprite.texture.get_width()
+	var tex_height := sprite.texture.get_height()
+	if tex_width <= 0:
+		return
+	var half_width := tex_width / 2
+	if object_type == ObjectType.GOOD:
+		sprite.region_rect = Rect2(0, 0, half_width, tex_height)
+	else:
+		sprite.region_rect = Rect2(half_width, 0, half_width, tex_height)
