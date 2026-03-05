@@ -1,0 +1,10 @@
+# Godot 4 specific
+.godot/
+*.translation
+
+# Export templates
+export_presets.cfg
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://basket"]
+
+[ext_resource type="Script" path="res://scripts/basket.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_catch"]
+size = Vector2(120, 50)
+
+[node name="Basket" type="Area2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_catch")
+
+[node name="Visual" type="ColorRect" parent="."]
+offset_left = -60.0
+offset_top = -25.0
+offset_right = 60.0
+offset_bottom = 25.0
+color = Color(0.901961, 0.494118, 0.133333, 1)
